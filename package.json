@@ -1,0 +1,48 @@
+{
+  "name": "rbtmq-resilience",
+  "version": "0.1.0-rc.0",
+  "description": "RabbitMQ resilience utilities for Node.js services.",
+  "type": "commonjs",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./domain/dtos/eventManager": {
+      "types": "./dist/domain/dtos/eventManager.d.ts",
+      "import": "./dist/domain/dtos/eventManager.mjs",
+      "require": "./dist/domain/dtos/eventManager.cjs"
+    },
+    "./dist/domain/dtos/eventManager": {
+      "types": "./dist/domain/dtos/eventManager.d.ts",
+      "import": "./dist/domain/dtos/eventManager.mjs",
+      "require": "./dist/domain/dtos/eventManager.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts ./src/domain/dtos/eventManager.ts --outdir ./dist --target node --format esm --entry-naming [dir]/[name].mjs && bun build ./src/index.ts ./src/domain/dtos/eventManager.ts --outdir ./dist --target node --format cjs --entry-naming [dir]/[name].cjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.8",
+    "amqplib": "^2.0.1",
+    "commander": "^15.0.0",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.12.27",
+    "mysql2": "^3.22.5"
+  }
+}
